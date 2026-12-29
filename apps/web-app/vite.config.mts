@@ -1,5 +1,6 @@
 /// <reference types="vitest" />
 
+import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import type { MarkedExtension } from 'marked';
 import { defineConfig } from 'vite';
@@ -26,9 +27,14 @@ const recipeLinksExtension = {
 } as unknown as MarkedExtension;
 
 // Shared-singleton version pins — must satisfy the installed versions or the
-// federation runtime warns and may load duplicate module copies.
-const angVer = '~22.1.4';
-const cdkMatVer = '~22.1.4';
+// federation runtime warns and may load duplicate module copies. Derive from
+// the workspace's installed versions so the pins can never go stale after a
+// dependency bump (a stale ~pin logs prod warnings for every material module).
+const rootPkg = JSON.parse(
+  readFileSync(resolve(import.meta.dirname, '../..', 'package.json'), 'utf8'),
+) as { dependencies: Record<string, string> };
+const angVer = `~${rootPkg.dependencies['@angular/core']}`;
+const cdkMatVer = `~${rootPkg.dependencies['@angular/cdk']}`;
 
 // The command-style vite targets run from the workspace root and pass this
 // file via --config. The analog plugins default their workspaceRoot to
