@@ -1,13 +1,21 @@
+import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import { defineConfig } from 'vite';
 import analog from '@analogjs/platform';
+import angular from '@analogjs/vite-plugin-angular';
+import nitro from '@analogjs/vite-plugin-nitro';
 import { federation } from '@module-federation/vite';
 import { nxReadySignal } from '@nx/vite/plugins/nx-ready-signal.plugin';
 
 // Shared-singleton version pins — must satisfy the installed versions or the
-// federation runtime warns and may load duplicate module copies.
-const angVer = '~22.1.4';
-const cdkMatVer = '~22.1.4';
+// federation runtime warns and may load duplicate module copies. Derive from
+// the workspace's installed versions so the pins can never go stale after a
+// dependency bump (a stale ~pin logs prod warnings for every material module).
+const rootPkg = JSON.parse(
+  readFileSync(resolve(import.meta.dirname, '../../package.json'), 'utf8'),
+) as { dependencies: Record<string, string> };
+const angVer = `~${rootPkg.dependencies['@angular/core']}`;
+const cdkMatVer = `~${rootPkg.dependencies['@angular/cdk']}`;
 
 // The command-style vite targets run from the workspace root and pass this
 // file via --config. The analog plugins default their workspaceRoot to
@@ -220,7 +228,13 @@ export default defineConfig(({ mode }) => ({
     // build` command target), nitro otherwise defaults to prerendering '/',
     // which forces an SSR environment build against a main.server.ts this
     // remote doesn't have.
-    analog({ workspaceRoot, ssr: false, prerender: { routes: [] } }),
+    analog({
+      workspaceRoot,
+      ssr: false,
+      prerender: { routes: [] },
+    }),
+    angular(),
+    nitro(),
     nxReadySignal(),
   ].filter(Boolean),
   resolve: {

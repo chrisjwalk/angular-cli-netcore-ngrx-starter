@@ -1,9 +1,12 @@
 /// <reference types="vitest" />
 
+import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import type { MarkedExtension } from 'marked';
 import { defineConfig } from 'vite';
 import analog from '@analogjs/platform';
+import angular from '@analogjs/vite-plugin-angular';
+import nitro from '@analogjs/vite-plugin-nitro';
 import { federation } from '@module-federation/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { nxReadySignal } from '@nx/vite/plugins/nx-ready-signal.plugin';
@@ -26,9 +29,14 @@ const recipeLinksExtension = {
 } as unknown as MarkedExtension;
 
 // Shared-singleton version pins — must satisfy the installed versions or the
-// federation runtime warns and may load duplicate module copies.
-const angVer = '~22.1.4';
-const cdkMatVer = '~22.1.4';
+// federation runtime warns and may load duplicate module copies. Derive from
+// the workspace's installed versions so the pins can never go stale after a
+// dependency bump (a stale ~pin logs prod warnings for every material module).
+const rootPkg = JSON.parse(
+  readFileSync(resolve(import.meta.dirname, '../..', 'package.json'), 'utf8'),
+) as { dependencies: Record<string, string> };
+const angVer = `~${rootPkg.dependencies['@angular/core']}`;
+const cdkMatVer = `~${rootPkg.dependencies['@angular/cdk']}`;
 
 // The command-style vite targets run from the workspace root and pass this
 // file via --config. The analog plugins default their workspaceRoot to
@@ -161,11 +169,6 @@ export default defineConfig(({ mode }) => {
         ssr: false,
         static: true,
         apiPrefix: '_analog',
-        // In test mode, use the fast-compile path so Angular components loaded
-        // via MFE aliases (not in tsconfig.spec.json) are compiled with the
-        // local single-pass AOT compiler, and non-Angular TS files are stripped
-        // with OXC lang:'ts' — avoiding the NG0912/OXC JS-mode parse failures.
-        fastCompile: mode === 'test',
         prerender: {
           routes: [],
         },
@@ -199,6 +202,12 @@ export default defineConfig(({ mode }) => {
               ]
             : [],
       }),
+      // In test mode, use the fast-compile path so Angular components loaded
+      // via MFE aliases (not in tsconfig.spec.json) are compiled with the
+      // local single-pass AOT compiler, and non-Angular TS files are stripped
+      // with OXC lang:'ts' — avoiding the NG0912/OXC JS-mode parse failures.
+      angular({ fastCompile: mode === 'test' }),
+      nitro(),
 
       VitePWA({
         registerType: 'prompt',
