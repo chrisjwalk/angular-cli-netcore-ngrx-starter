@@ -2,6 +2,8 @@ import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import { defineConfig } from 'vite';
 import analog from '@analogjs/platform';
+import angular from '@analogjs/vite-plugin-angular';
+import nitro from '@analogjs/vite-plugin-nitro';
 import { federation } from '@module-federation/vite';
 import { nxReadySignal } from '@nx/vite/plugins/nx-ready-signal.plugin';
 
@@ -226,7 +228,13 @@ export default defineConfig(({ mode }) => ({
     // build` command target), nitro otherwise defaults to prerendering '/',
     // which forces an SSR environment build against a main.server.ts this
     // remote doesn't have.
-    analog({ workspaceRoot, ssr: false, prerender: { routes: [] } }),
+    analog({
+      workspaceRoot,
+      ssr: false,
+      prerender: { routes: [] },
+    }),
+    angular(),
+    nitro(),
     nxReadySignal(),
   ].filter(Boolean),
   resolve: {

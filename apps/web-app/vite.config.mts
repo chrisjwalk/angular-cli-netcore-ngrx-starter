@@ -5,6 +5,8 @@ import { resolve } from 'path';
 import type { MarkedExtension } from 'marked';
 import { defineConfig } from 'vite';
 import analog from '@analogjs/platform';
+import angular from '@analogjs/vite-plugin-angular';
+import nitro from '@analogjs/vite-plugin-nitro';
 import { federation } from '@module-federation/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { nxReadySignal } from '@nx/vite/plugins/nx-ready-signal.plugin';
@@ -167,10 +169,6 @@ export default defineConfig(({ mode }) => {
         ssr: false,
         static: true,
         apiPrefix: '_analog',
-        // In test mode, use the fast-compile path so Angular components loaded
-        // via MFE aliases (not in tsconfig.spec.json) are compiled with the
-        // local single-pass AOT compiler, and non-Angular TS files are stripped
-        // with OXC lang:'ts' — avoiding the NG0912/OXC JS-mode parse failures.
         fastCompile: mode === 'test',
         prerender: {
           routes: [],
@@ -205,6 +203,12 @@ export default defineConfig(({ mode }) => {
               ]
             : [],
       }),
+      // In test mode, use the fast-compile path so Angular components loaded
+      // via MFE aliases (not in tsconfig.spec.json) are compiled with the
+      // local single-pass AOT compiler, and non-Angular TS files are stripped
+      // with OXC lang:'ts' — avoiding the NG0912/OXC JS-mode parse failures.
+      angular({ fastCompile: mode === 'test' }),
+      nitro(),
 
       VitePWA({
         registerType: 'prompt',
