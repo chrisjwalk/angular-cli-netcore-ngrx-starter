@@ -169,7 +169,6 @@ export default defineConfig(({ mode }) => {
         ssr: false,
         static: true,
         apiPrefix: '_analog',
-        fastCompile: mode === 'test',
         prerender: {
           routes: [],
         },
