@@ -16,6 +16,9 @@ const rootPkg = JSON.parse(
 ) as { dependencies: Record<string, string> };
 const angVer = `~${rootPkg.dependencies['@angular/core']}`;
 const cdkMatVer = `~${rootPkg.dependencies['@angular/cdk']}`;
+const ngrxSignalsVer = `~${rootPkg.dependencies['@ngrx/signals']}`;
+const rxjsVer = `~${rootPkg.dependencies['rxjs']}`;
+const tslibVer = `~${rootPkg.dependencies['tslib']}`;
 
 // The command-style vite targets run from the workspace root and pass this
 // file via --config. The analog plugins default their workspaceRoot to
@@ -177,12 +180,12 @@ const sharedDeps = {
   // buggy loadShare imports for sub-path modules. It's bundled directly.
   '@ngrx/signals': {
     singleton: true,
-    requiredVersion: '~22.0.0',
+    requiredVersion: ngrxSignalsVer,
     import: false,
   },
   // Utilities
-  rxjs: { singleton: true, requiredVersion: '~7.8.2' },
-  tslib: { singleton: true, requiredVersion: '~2.8.1' },
+  rxjs: { singleton: true, requiredVersion: rxjsVer },
+  tslib: { singleton: true, requiredVersion: tslibVer },
 };
 
 export default defineConfig(({ mode }) => ({
