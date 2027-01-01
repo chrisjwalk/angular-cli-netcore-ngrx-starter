@@ -1,7 +1,11 @@
 ---
 title: Signal-based forms (stable form() API)
 area: frontend
-canonical: [libs/todo/src/lib/components/todo-form/todo-form.ts, libs/todo/src/lib/components/todo-form/todo-form.spec.ts]
+canonical:
+  [
+    libs/todo/src/lib/components/todo-form/todo-form.ts,
+    libs/todo/src/lib/components/todo-form/todo-form.spec.ts,
+  ]
 updated: 2026-08-16
 ---
 

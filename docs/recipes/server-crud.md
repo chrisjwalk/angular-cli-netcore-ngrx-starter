@@ -1,7 +1,14 @@
 ---
 title: Server-side CRUD (minimal API + SignalStore)
 area: fullstack
-canonical: [apps/api/Api/Endpoints/TodoEndpoints.cs, libs/todo/src/lib/services/todo.service.ts, libs/todo/src/lib/state/todo.store.ts, libs/todo/src/lib/components/todo-page/todo-page.ts, libs/todo/src/lib/components/todo-list/todo-list.ts]
+canonical:
+  [
+    apps/api/Api/Endpoints/TodoEndpoints.cs,
+    libs/todo/src/lib/services/todo.service.ts,
+    libs/todo/src/lib/state/todo.store.ts,
+    libs/todo/src/lib/components/todo-page/todo-page.ts,
+    libs/todo/src/lib/components/todo-list/todo-list.ts,
+  ]
 updated: 2026-08-16
 ---
 

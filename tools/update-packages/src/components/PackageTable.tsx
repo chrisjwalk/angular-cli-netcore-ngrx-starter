@@ -1,5 +1,6 @@
 import { Box, Text } from 'ink';
 import React from 'react';
+
 import type { PackageInfo } from '../lib.js';
 
 interface PackageTableProps {

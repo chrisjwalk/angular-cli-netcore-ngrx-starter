@@ -1,5 +1,6 @@
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { fireEvent, render, screen } from '@testing-library/angular';
+
 import { NotificationStore } from '../state/notification.store';
 import { NotificationBell } from './notification-bell';
 

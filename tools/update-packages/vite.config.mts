@@ -1,5 +1,5 @@
-import { defineConfig } from 'vitest/config';
 import { nxReadySignal } from '@nx/vite/plugins/nx-ready-signal.plugin';
+import { defineConfig } from 'vitest/config';
 
 const name = 'update-packages';
 

@@ -1,3 +1,4 @@
+import { MarkdownComponent, injectContent } from '@analogjs/content';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -5,7 +6,6 @@ import {
   inject,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { MarkdownComponent, injectContent } from '@analogjs/content';
 import { LayoutStore, PageContainer } from '@myorg/shared';
 
 interface RecipeAttributes {

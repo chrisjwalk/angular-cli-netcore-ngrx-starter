@@ -1,7 +1,13 @@
 ---
 title: JWT auth with refresh rotation
 area: fullstack
-canonical: [apps/api/Api/Endpoints/AuthEndpoints.cs, apps/api/Api/Services/TokenService.cs, libs/auth/src/lib/state/auth.store.ts, libs/auth/src/lib/state/auth.interceptor.ts]
+canonical:
+  [
+    apps/api/Api/Endpoints/AuthEndpoints.cs,
+    apps/api/Api/Services/TokenService.cs,
+    libs/auth/src/lib/state/auth.store.ts,
+    libs/auth/src/lib/state/auth.interceptor.ts,
+  ]
 updated: 2026-08-16
 ---
 

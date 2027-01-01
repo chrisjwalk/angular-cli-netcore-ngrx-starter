@@ -1,7 +1,13 @@
 ---
 title: Deployment & CI
 area: devops
-canonical: [.github/workflows/ci.yml, .github/workflows/preview.yml, .github/workflows/deploy.yml, apps/web-app/src/staticwebapp.config.json]
+canonical:
+  [
+    .github/workflows/ci.yml,
+    .github/workflows/preview.yml,
+    .github/workflows/deploy.yml,
+    apps/web-app/src/staticwebapp.config.json,
+  ]
 updated: 2026-08-16
 ---
 

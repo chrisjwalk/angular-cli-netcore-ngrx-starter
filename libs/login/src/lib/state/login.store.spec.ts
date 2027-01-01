@@ -1,9 +1,9 @@
 import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { inject } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { FormBuilder } from '@angular/forms';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 
-import { inject } from '@angular/core';
-import { FormBuilder } from '@angular/forms';
 import {
   LoginStore,
   defaultLoginRequest,

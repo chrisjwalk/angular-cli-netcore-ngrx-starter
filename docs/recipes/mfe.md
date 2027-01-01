@@ -1,7 +1,12 @@
 ---
 title: Micro-frontends (Module Federation)
 area: architecture
-canonical: [apps/counter-remote, apps/web-app/src/test-stubs/counter-remote-routes.ts, .claude/skills/create-mfe/SKILL.md]
+canonical:
+  [
+    apps/counter-remote,
+    apps/web-app/src/test-stubs/counter-remote-routes.ts,
+    .claude/skills/create-mfe/SKILL.md,
+  ]
 updated: 2026-08-15
 ---
 

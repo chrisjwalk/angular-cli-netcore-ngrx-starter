@@ -1,3 +1,8 @@
+import {
+  MarkdownComponent,
+  injectContent,
+  injectContentFiles,
+} from '@analogjs/content';
 import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -8,11 +13,6 @@ import {
   signal,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import {
-  MarkdownComponent,
-  injectContent,
-  injectContentFiles,
-} from '@analogjs/content';
 import { LayoutStore } from '@myorg/shared';
 
 interface ContentAttributes {

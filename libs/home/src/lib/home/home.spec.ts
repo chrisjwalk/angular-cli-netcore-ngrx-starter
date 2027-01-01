@@ -1,6 +1,6 @@
-import { of } from 'rxjs';
 import { provideContent, withMarkdownRenderer } from '@analogjs/content';
 import { render, screen } from '@testing-library/angular';
+import { of } from 'rxjs';
 
 import { Home } from './home';
 

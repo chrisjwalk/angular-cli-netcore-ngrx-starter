@@ -1,5 +1,5 @@
-import { signalStore } from '@ngrx/signals';
 import { TestBed } from '@angular/core/testing';
+import { signalStore } from '@ngrx/signals';
 
 import {
   withLoadingFeature,

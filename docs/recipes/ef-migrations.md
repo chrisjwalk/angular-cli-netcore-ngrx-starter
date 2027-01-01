@@ -1,7 +1,13 @@
 ---
 title: EF Core migrations (Identity)
 area: backend
-canonical: [apps/api/Api/Migrations, apps/api/Api/DbContext.cs, apps/api/Api/Program.cs, .github/workflows/deploy.yml]
+canonical:
+  [
+    apps/api/Api/Migrations,
+    apps/api/Api/DbContext.cs,
+    apps/api/Api/Program.cs,
+    .github/workflows/deploy.yml,
+  ]
 updated: 2026-08-16
 ---
 

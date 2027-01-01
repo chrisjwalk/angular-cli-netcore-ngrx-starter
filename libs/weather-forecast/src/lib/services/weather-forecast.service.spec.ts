@@ -3,10 +3,10 @@ import {
   HttpTestingController,
   provideHttpClientTesting,
 } from '@angular/common/http/testing';
+import { ApplicationRef, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 
-import { ApplicationRef, signal } from '@angular/core';
 import { WeatherForecast } from '../models/weather-forecast';
 import { WeatherForecastService } from './weather-forecast.service';
 

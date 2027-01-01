@@ -1,7 +1,12 @@
 ---
 title: Feature library (routes, nav, lazy loading)
 area: frontend
-canonical: [libs/todo, libs/shared/src/lib/components/nav-links.ts, apps/web-app/src/app/app.routes.ts]
+canonical:
+  [
+    libs/todo,
+    libs/shared/src/lib/components/nav-links.ts,
+    apps/web-app/src/app/app.routes.ts,
+  ]
 updated: 2026-08-15
 ---
 

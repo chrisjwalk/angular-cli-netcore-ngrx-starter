@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
+
 import { LayoutStore, layoutInitialState } from './layout.store';
 
 describe('LayoutStore', () => {

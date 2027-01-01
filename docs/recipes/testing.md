@@ -1,7 +1,15 @@
 ---
 title: Testing (unit, integration, e2e)
 area: testing
-canonical: [libs/todo/src/lib/state/todo.store.spec.ts, libs/todo/src/lib/components/todo-page/todo-page.spec.ts, apps/web-app/src/app/app.integration.spec.ts, apps/api/Api.Test/UnitTest.cs, apps/web-app-e2e/src/weather-forecast.e2e.spec.ts, apps/web-app-e2e/playwright.config.ts]
+canonical:
+  [
+    libs/todo/src/lib/state/todo.store.spec.ts,
+    libs/todo/src/lib/components/todo-page/todo-page.spec.ts,
+    apps/web-app/src/app/app.integration.spec.ts,
+    apps/api/Api.Test/UnitTest.cs,
+    apps/web-app-e2e/src/weather-forecast.e2e.spec.ts,
+    apps/web-app-e2e/playwright.config.ts,
+  ]
 updated: 2026-09-15
 ---
 

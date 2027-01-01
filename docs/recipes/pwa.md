@@ -1,7 +1,13 @@
 ---
 title: PWA & service worker updates
 area: frontend
-canonical: [apps/web-app/vite.config.mts, apps/web-app/ngsw-config.json, libs/shared/src/lib/state/sw-update.store.ts, apps/web-app-e2e/src/pwa-update.e2e.spec.ts]
+canonical:
+  [
+    apps/web-app/vite.config.mts,
+    apps/web-app/ngsw-config.json,
+    libs/shared/src/lib/state/sw-update.store.ts,
+    apps/web-app-e2e/src/pwa-update.e2e.spec.ts,
+  ]
 updated: 2026-08-16
 ---
 

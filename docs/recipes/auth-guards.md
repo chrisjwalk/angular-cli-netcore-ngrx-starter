@@ -1,7 +1,11 @@
 ---
 title: Route guards & login redirects
 area: frontend
-canonical: [libs/auth/src/lib/state/auth.store.ts, libs/weather-forecast/src/lib/lib.routes.ts]
+canonical:
+  [
+    libs/auth/src/lib/state/auth.store.ts,
+    libs/weather-forecast/src/lib/lib.routes.ts,
+  ]
 updated: 2026-08-16
 ---
 
@@ -21,7 +25,14 @@ export function requiresLoginCanActivateFn(route, state) {
   return store.loginStatus$.pipe(
     filter(() => store.loginAttempted()),
     map(() => store.loggedIn()),
-    map((loggedIn) => (loggedIn ? loggedIn : (store.setRedirect(route, state), new RedirectCommand(router.parseUrl(loginRouterLink.join('/')))))),
+    map((loggedIn) =>
+      loggedIn
+        ? loggedIn
+        : (
+            store.setRedirect(route, state),
+            new RedirectCommand(router.parseUrl(loginRouterLink.join('/')))
+          ),
+    ),
   );
 }
 ```

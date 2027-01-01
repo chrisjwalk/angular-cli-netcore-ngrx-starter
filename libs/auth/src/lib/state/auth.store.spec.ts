@@ -1,8 +1,8 @@
+import { DOCUMENT } from '@angular/common';
 import {
   HttpTestingController,
   provideHttpClientTesting,
 } from '@angular/common/http/testing';
-import { DOCUMENT } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import {

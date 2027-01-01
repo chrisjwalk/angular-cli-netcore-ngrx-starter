@@ -1,7 +1,14 @@
 ---
 title: Dependency updates (update-packages workflow)
 area: devops
-canonical: [.claude/skills/update-packages/SKILL.md, tools/update-packages, .github/dependabot.yml, pnpm-workspace.yaml, .claude/skills/upgrade-angular-major/SKILL.md]
+canonical:
+  [
+    .claude/skills/update-packages/SKILL.md,
+    tools/update-packages,
+    .github/dependabot.yml,
+    pnpm-workspace.yaml,
+    .claude/skills/upgrade-angular-major/SKILL.md,
+  ]
 updated: 2026-08-16
 ---
 

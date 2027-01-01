@@ -4,8 +4,8 @@ import {
   input,
   output,
 } from '@angular/core';
-import { MatCheckbox } from '@angular/material/checkbox';
 import { MatIconButton } from '@angular/material/button';
+import { MatCheckbox } from '@angular/material/checkbox';
 import { MatIcon } from '@angular/material/icon';
 
 import { Todo } from '../../models/todo';

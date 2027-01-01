@@ -76,7 +76,7 @@ Depth in this system is achieved through **Tonal Layering**, not shadows.
 ### Cards & Lists
 
 - **The Divider Ban:** Do not use `
-` tags or border-bottoms to separate list items. Use **Vertical White Space** (spacing `4` or `5`) or alternating tonal shifts between `surface-container-low` and `surface-container-lowest`.
+  ` tags or border-bottoms to separate list items. Use **Vertical White Space** (spacing `4` or `5`) or alternating tonal shifts between `surface-container-low` and `surface-container-lowest`.
 
 - **Interactive State:** On hover, a card should transition from `surface-container-lowest` to `surface-bright` with a 4% ambient shadow.
 

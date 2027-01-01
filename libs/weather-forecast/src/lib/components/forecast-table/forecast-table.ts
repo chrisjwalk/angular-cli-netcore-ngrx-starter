@@ -6,6 +6,7 @@ import {
   input,
   viewChild,
 } from '@angular/core';
+import { MatPaginator } from '@angular/material/paginator';
 import {
   MatCell,
   MatHeaderCell,
@@ -19,10 +20,9 @@ import {
   MatColumnDef,
   MatTableDataSource,
 } from '@angular/material/table';
-import { MatPaginator } from '@angular/material/paginator';
+import { BreakpointStore } from '@myorg/shared';
 import { patchState, signalMethod, signalState } from '@ngrx/signals';
 
-import { BreakpointStore } from '@myorg/shared';
 import { WeatherForecast } from '../../models/weather-forecast';
 
 @Component({

@@ -50,7 +50,6 @@ overrides:
   lodash-es: '>=4.18.0'
   nanoid: '>=3.3.17'
   '@eslint/config-array>minimatch': '>=11.0.25 <12'
-  '@trivago/prettier-plugin-sort-imports>minimatch': '>=11.0.25 <12'
   minimatch@10: '>=11.0.25 <12'
   'nx>minimatch': '>=11.0.25 <12'
   '@nx/devkit>minimatch': '>=11.0.25 <12'

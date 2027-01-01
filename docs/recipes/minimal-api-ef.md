@@ -1,7 +1,13 @@
 ---
 title: Minimal APIs (in-memory + EF patterns)
 area: backend
-canonical: [apps/api/Api/Endpoints/TodoEndpoints.cs, apps/api/Api/Endpoints/AuthEndpoints.cs, apps/api/Api/DbContext.cs, apps/api/Api/Program.cs]
+canonical:
+  [
+    apps/api/Api/Endpoints/TodoEndpoints.cs,
+    apps/api/Api/Endpoints/AuthEndpoints.cs,
+    apps/api/Api/DbContext.cs,
+    apps/api/Api/Program.cs,
+  ]
 updated: 2026-08-16
 ---
 

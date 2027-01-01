@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/angular';
+
 import { SidenavListItem } from './sidenav-list-item';
 
 describe('SidenavListItem', () => {

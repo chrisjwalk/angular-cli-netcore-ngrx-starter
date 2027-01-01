@@ -1,7 +1,13 @@
 ---
 title: Theming (Material 3 tokens + Tailwind v4)
 area: frontend
-canonical: [apps/web-app/src/styles/_tokens.css, apps/web-app/src/styles/styles.css, apps/web-app/src/styles/material.scss, libs/shared/src/lib/components/theme.service.ts]
+canonical:
+  [
+    apps/web-app/src/styles/_tokens.css,
+    apps/web-app/src/styles/styles.css,
+    apps/web-app/src/styles/material.scss,
+    libs/shared/src/lib/components/theme.service.ts,
+  ]
 updated: 2026-08-15
 ---
 
