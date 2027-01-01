@@ -1,7 +1,13 @@
 ---
 title: NgRx SignalStore patterns
 area: frontend
-canonical: [libs/todo/src/lib/state/todo.store.ts, libs/auth/src/lib/state/auth.store.ts, libs/counter/src/lib/state/counter.store.ts, libs/shared/src/lib/state/loading.feature.ts]
+canonical:
+  [
+    libs/todo/src/lib/state/todo.store.ts,
+    libs/auth/src/lib/state/auth.store.ts,
+    libs/counter/src/lib/state/counter.store.ts,
+    libs/shared/src/lib/state/loading.feature.ts,
+  ]
 updated: 2026-08-16
 ---
 

@@ -1,7 +1,7 @@
-import { of } from 'rxjs';
 import { provideContent, withMarkdownRenderer } from '@analogjs/content';
 import { provideRouter } from '@angular/router';
 import { render, screen } from '@testing-library/angular';
+import { of } from 'rxjs';
 
 import { Recipe } from './recipe';
 

@@ -1,7 +1,14 @@
 ---
 title: Notification center
 area: frontend
-canonical: [libs/shared/src/lib/state/notification.store.ts, libs/shared/src/lib/components/notification-bell.ts, libs/shared/src/lib/components/notification-list.ts, apps/web-app/src/app/app.ts, apps/web-app/src/app/debug/debug.ts]
+canonical:
+  [
+    libs/shared/src/lib/state/notification.store.ts,
+    libs/shared/src/lib/components/notification-bell.ts,
+    libs/shared/src/lib/components/notification-list.ts,
+    apps/web-app/src/app/app.ts,
+    apps/web-app/src/app/debug/debug.ts,
+  ]
 updated: 2026-08-16
 ---
 

@@ -1,7 +1,12 @@
 ---
 title: HTTP interceptors (base URL + auth refresh)
 area: frontend
-canonical: [apps/web-app/src/app/app.config.ts, apps/web-app/src/app/api-base-url.interceptor.ts, libs/auth/src/lib/state/auth.interceptor.ts]
+canonical:
+  [
+    apps/web-app/src/app/app.config.ts,
+    apps/web-app/src/app/api-base-url.interceptor.ts,
+    libs/auth/src/lib/state/auth.interceptor.ts,
+  ]
 updated: 2026-08-16
 ---
 
@@ -25,7 +30,11 @@ return next(req).pipe(
       }
       return store.loginStatus$.pipe(
         filter(() => store.loginAttempted()),
-        switchMap(() => (store.loggedIn() ? next(setAuthorizationHeader(req, store.accessToken())) : (store.logout(true), throwError(() => error)))),
+        switchMap(() =>
+          store.loggedIn()
+            ? next(setAuthorizationHeader(req, store.accessToken()))
+            : (store.logout(true), throwError(() => error)),
+        ),
       );
     }
     return throwError(() => error);

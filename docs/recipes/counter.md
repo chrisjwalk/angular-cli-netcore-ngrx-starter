@@ -1,7 +1,13 @@
 ---
 title: Counter feature (signalMethod + MFE remote)
 area: frontend
-canonical: [libs/counter/src/lib/state/counter.store.ts, libs/counter/src/lib/components, apps/counter-remote, apps/web-app/src/test-stubs/counter-remote-routes.ts]
+canonical:
+  [
+    libs/counter/src/lib/state/counter.store.ts,
+    libs/counter/src/lib/components,
+    apps/counter-remote,
+    apps/web-app/src/test-stubs/counter-remote-routes.ts,
+  ]
 updated: 2026-08-16
 ---
 

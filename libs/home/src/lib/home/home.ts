@@ -1,6 +1,6 @@
+import { MarkdownComponent, injectContent } from '@analogjs/content';
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MarkdownComponent, injectContent } from '@analogjs/content';
 import { LayoutStore } from '@myorg/shared';
 
 @Component({

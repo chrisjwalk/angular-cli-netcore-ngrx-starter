@@ -1,6 +1,7 @@
 import { render } from 'ink-testing-library';
 import React from 'react';
 import { describe, expect, it } from 'vitest';
+
 import type { MigrationTask } from '../lib.js';
 import { MigrationProgress } from './MigrationProgress.js';
 
@@ -21,7 +22,9 @@ describe('MigrationProgress', () => {
       makeTask({ id: 'pkg-a', displayName: 'pkg-a' }),
       makeTask({ id: 'pkg-b', displayName: 'pkg-b' }),
     ];
-    const { lastFrame } = render(React.createElement(MigrationProgress, { tasks }));
+    const { lastFrame } = render(
+      React.createElement(MigrationProgress, { tasks }),
+    );
     const frame = lastFrame() ?? '';
 
     expect(frame).toContain('pkg-a');
@@ -31,7 +34,9 @@ describe('MigrationProgress', () => {
 
   it('shows ✓ (green) for done tasks without migrations', () => {
     const tasks = [makeTask({ status: 'done', hasMigrations: false })];
-    const { lastFrame } = render(React.createElement(MigrationProgress, { tasks }));
+    const { lastFrame } = render(
+      React.createElement(MigrationProgress, { tasks }),
+    );
 
     const frame1 = lastFrame() ?? '';
     expect(frame1).toContain('✓');
@@ -41,26 +46,32 @@ describe('MigrationProgress', () => {
 
   it('shows ✓ with "(migrations)" for done tasks that had migrations', () => {
     const tasks = [makeTask({ status: 'done', hasMigrations: true })];
-    const { lastFrame } = render(React.createElement(MigrationProgress, { tasks }));
+    const { lastFrame } = render(
+      React.createElement(MigrationProgress, { tasks }),
+    );
 
-    expect((lastFrame() ?? '')).toContain('✓');
-    expect((lastFrame() ?? '')).toContain('(migrations)');
+    expect(lastFrame() ?? '').toContain('✓');
+    expect(lastFrame() ?? '').toContain('(migrations)');
   });
 
   it('shows ✗ for error tasks', () => {
     const tasks = [makeTask({ status: 'error', error: 'something broke' })];
-    const { lastFrame } = render(React.createElement(MigrationProgress, { tasks }));
+    const { lastFrame } = render(
+      React.createElement(MigrationProgress, { tasks }),
+    );
 
-    expect((lastFrame() ?? '')).toContain('✗');
-    expect((lastFrame() ?? '')).toContain('something broke');
+    expect(lastFrame() ?? '').toContain('✗');
+    expect(lastFrame() ?? '').toContain('something broke');
   });
 
   it('shows ◆ for running tasks', () => {
     const tasks = [makeTask({ status: 'running' })];
-    const { lastFrame } = render(React.createElement(MigrationProgress, { tasks }));
+    const { lastFrame } = render(
+      React.createElement(MigrationProgress, { tasks }),
+    );
 
-    expect((lastFrame() ?? '')).toContain('◆');
-    expect((lastFrame() ?? '')).toContain('test-pkg');
+    expect(lastFrame() ?? '').toContain('◆');
+    expect(lastFrame() ?? '').toContain('test-pkg');
   });
 
   it('updates counter as tasks complete', () => {
@@ -69,9 +80,11 @@ describe('MigrationProgress', () => {
       makeTask({ id: 'b', displayName: 'b', status: 'done' }),
       makeTask({ id: 'c', displayName: 'c', status: 'pending' }),
     ];
-    const { lastFrame } = render(React.createElement(MigrationProgress, { tasks }));
+    const { lastFrame } = render(
+      React.createElement(MigrationProgress, { tasks }),
+    );
 
-    expect((lastFrame() ?? '')).toContain('[2/3]');
+    expect(lastFrame() ?? '').toContain('[2/3]');
   });
 
   it('shows all tasks regardless of status (no items hidden)', () => {
@@ -80,8 +93,10 @@ describe('MigrationProgress', () => {
       makeTask({ id: 'b', displayName: 'pkg-b', status: 'running' }),
       makeTask({ id: 'c', displayName: 'pkg-c', status: 'pending' }),
     ];
-    const { lastFrame } = render(React.createElement(MigrationProgress, { tasks }));
-    const frame = (lastFrame() ?? '');
+    const { lastFrame } = render(
+      React.createElement(MigrationProgress, { tasks }),
+    );
+    const frame = lastFrame() ?? '';
 
     expect(frame).toContain('pkg-a');
     expect(frame).toContain('pkg-b');

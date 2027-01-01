@@ -1,10 +1,10 @@
+import { provideContent, withMarkdownRenderer } from '@analogjs/content';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideLocationMocks } from '@angular/common/testing';
 import { ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { provideContent, withMarkdownRenderer } from '@analogjs/content';
 import { waitForElement } from '@myorg/shared';
 import { fireEvent, screen } from '@testing-library/angular';
 

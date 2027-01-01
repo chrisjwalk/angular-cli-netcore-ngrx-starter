@@ -1,11 +1,12 @@
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
-import { defineConfig } from 'vite';
+
 import analog from '@analogjs/platform';
 import angular from '@analogjs/vite-plugin-angular';
 import nitro from '@analogjs/vite-plugin-nitro';
 import { federation } from '@module-federation/vite';
 import { nxReadySignal } from '@nx/vite/plugins/nx-ready-signal.plugin';
+import { defineConfig } from 'vite';
 
 // Shared-singleton version pins — must satisfy the installed versions or the
 // federation runtime warns and may load duplicate module copies. Derive from

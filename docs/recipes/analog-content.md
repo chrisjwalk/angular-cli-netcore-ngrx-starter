@@ -1,7 +1,16 @@
 ---
 title: Markdown content pages (Analog content)
 area: frontend
-canonical: [apps/web-app/src/app/content/content.routes.ts, apps/web-app/src/app/content/content.ts, apps/web-app/src/app/recipes/recipes.ts, apps/web-app/src/app/recipes/recipe.ts, apps/web-app/src/content/about.md, libs/home/src/lib/home/home.ts, apps/web-app/project.json]
+canonical:
+  [
+    apps/web-app/src/app/content/content.routes.ts,
+    apps/web-app/src/app/content/content.ts,
+    apps/web-app/src/app/recipes/recipes.ts,
+    apps/web-app/src/app/recipes/recipe.ts,
+    apps/web-app/src/content/about.md,
+    libs/home/src/lib/home/home.ts,
+    apps/web-app/project.json,
+  ]
 updated: 2026-08-16
 ---
 

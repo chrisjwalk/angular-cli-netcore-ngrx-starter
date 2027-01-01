@@ -1,5 +1,4 @@
 import { inject } from '@angular/core';
-import { registerSW } from 'virtual:pwa-register';
 import {
   signalStore,
   signalStoreFeature,
@@ -7,6 +6,8 @@ import {
   withMethods,
   withProps,
 } from '@ngrx/signals';
+import { registerSW } from 'virtual:pwa-register';
+
 import { NotificationStore } from './notification.store';
 
 export function withSwUpdateFeature() {

@@ -1,13 +1,17 @@
 import { render } from 'ink-testing-library';
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
+
 import type { StepResult } from '../App.js';
 import { NextStepsRunner } from './NextStepsRunner.js';
 
 describe('NextStepsRunner — non-interactive mode', () => {
   it('marks all steps as skipped and calls onDone immediately', async () => {
     const onDone = vi.fn<(results: StepResult[]) => void>();
-    const steps = ['pnpm install --no-frozen-lockfile', 'npx nx migrate --run-migrations'];
+    const steps = [
+      'pnpm install --no-frozen-lockfile',
+      'npx nx migrate --run-migrations',
+    ];
 
     render(
       React.createElement(NextStepsRunner, {
@@ -40,8 +44,8 @@ describe('NextStepsRunner — non-interactive mode', () => {
 
     await vi.waitFor(() => expect(onDone).toHaveBeenCalled());
 
-    expect((lastFrame() ?? '')).toContain('○');
-    expect((lastFrame() ?? '')).toContain('pnpm install --no-frozen-lockfile');
+    expect(lastFrame() ?? '').toContain('○');
+    expect(lastFrame() ?? '').toContain('pnpm install --no-frozen-lockfile');
   });
 
   it('works with a single step', async () => {

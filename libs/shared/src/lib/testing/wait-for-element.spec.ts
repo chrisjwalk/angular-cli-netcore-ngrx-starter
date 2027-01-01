@@ -1,4 +1,5 @@
 import { ApplicationRef } from '@angular/core';
+
 import { waitForElement } from './wait-for-element';
 
 describe('waitForElement', () => {

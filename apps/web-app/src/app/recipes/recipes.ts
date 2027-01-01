@@ -1,6 +1,6 @@
+import { injectContentFiles } from '@analogjs/content';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { injectContentFiles } from '@analogjs/content';
 import { LayoutStore, PageContainer, PageToolbar } from '@myorg/shared';
 
 interface RecipeAttributes {

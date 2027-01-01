@@ -1,3 +1,4 @@
+import { provideContent, withMarkdownRenderer } from '@analogjs/content';
 import {
   provideHttpClient,
   withFetch,
@@ -15,7 +16,6 @@ import {
   withInMemoryScrolling,
   withPreloading,
 } from '@angular/router';
-import { provideContent, withMarkdownRenderer } from '@analogjs/content';
 import { authInterceptor } from '@myorg/auth';
 
 import { apiBaseUrlInterceptor } from './api-base-url.interceptor';

@@ -1,7 +1,13 @@
 ---
 title: Weather forecast (entities, httpResource, auth-gated API)
 area: fullstack
-canonical: [libs/weather-forecast/src/lib/state/weather-forecast.store.ts, libs/weather-forecast/src/lib/services/weather-forecast.service.ts, libs/weather-forecast/src/lib/lib.routes.ts, libs/weather-forecast/src/lib/components/weather-forecast/weather-forecast.ts]
+canonical:
+  [
+    libs/weather-forecast/src/lib/state/weather-forecast.store.ts,
+    libs/weather-forecast/src/lib/services/weather-forecast.service.ts,
+    libs/weather-forecast/src/lib/lib.routes.ts,
+    libs/weather-forecast/src/lib/components/weather-forecast/weather-forecast.ts,
+  ]
 updated: 2026-08-16
 ---
 

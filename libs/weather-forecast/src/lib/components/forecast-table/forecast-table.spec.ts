@@ -1,8 +1,9 @@
-import { render, screen } from '@testing-library/angular';
-import { weatherForecasts } from '../../services/weather-forecast.service.spec';
-import { ForecastTable } from './forecast-table';
 import { patchState } from '@ngrx/signals';
 import { unprotected } from '@ngrx/signals/testing';
+import { render, screen } from '@testing-library/angular';
+
+import { weatherForecasts } from '../../services/weather-forecast.service.spec';
+import { ForecastTable } from './forecast-table';
 
 describe('ForecastTable', () => {
   test('should exist', async () => {

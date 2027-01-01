@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/angular';
+
 import { PageToolbar } from './page-toolbar';
 
 describe('PageToolbar', () => {

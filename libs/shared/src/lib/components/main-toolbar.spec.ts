@@ -1,9 +1,10 @@
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { render, screen } from '@testing-library/angular';
+
 import { NotificationStore } from '../state/notification.store';
-import { ThemeService } from './theme.service';
 import { MainToolbar } from './main-toolbar';
+import { ThemeService } from './theme.service';
 
 async function setup() {
   const { fixture } = await render(MainToolbar, {
