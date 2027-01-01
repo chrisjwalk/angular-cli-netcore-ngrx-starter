@@ -144,7 +144,7 @@ jobs:
 
       - name: Add coverage PR comment
         if: always() && github.event_name == 'pull_request' && steps.coverage.outputs.exists == 'true'
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           recreate: true
           path: code-coverage-results.md
