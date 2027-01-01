@@ -3,28 +3,33 @@ packages:
   - libs/*
   - tools/*
 
-peerDependencyRules:
-  allowedVersions:
-    '@angular/core': '22'
-    '@angular/common': '22'
-    '@angular/compiler': '22'
-    '@angular/compiler-cli': '22'
-    '@angular/forms': '22'
-    '@angular/platform-browser': '22'
-    '@angular/platform-server': '22'
-    '@angular/router': '22'
-    '@angular/cdk': '22'
-    '@angular/material': '22'
-    '@angular/build': '22'
-    '@angular-devkit/build-angular': '22'
-    '@angular-devkit/core': '22'
-    '@angular-devkit/schematics': '22'
-    '@schematics/angular': '22'
-    ng-packagr: '22'
-    '@emnapi/core': '2.0.0-alpha.6'
-    '@emnapi/runtime': '2.0.0-alpha.6'
-
 overrides:
+  # pnpm 12+: peer allowances via `:peer` overrides (peerDependencyRules is
+  # deprecated and removed in pnpm 13). Angular packages must resolve to a
+  # single major — pin the peer spec to the installed major.
+  '@angular/core:peer': '22'
+  '@angular/common:peer': '22'
+  '@angular/compiler:peer': '22'
+  '@angular/compiler-cli:peer': '22'
+  '@angular/forms:peer': '22'
+  '@angular/platform-browser:peer': '22'
+  '@angular/platform-server:peer': '22'
+  '@angular/router:peer': '22'
+  '@angular/cdk:peer': '22'
+  '@angular/material:peer': '22'
+  '@angular/build:peer': '22'
+  '@angular-devkit/build-angular:peer': '22'
+  '@angular-devkit/core:peer': '22'
+  '@angular-devkit/schematics:peer': '22'
+  '@schematics/angular:peer': '22'
+  'ng-packagr:peer': '22'
+  # @napi-rs/wasm-runtime pins exact 2.0.0-alpha.6 peers; the repo resolves
+  # stable @emnapi 1.x/2.x instead (was allowedVersions in peerDependencyRules).
+  '@napi-rs/wasm-runtime>@emnapi/core:peer': '*'
+  '@napi-rs/wasm-runtime>@emnapi/runtime:peer': '*'
+  # mermaid 12 is installed deliberately; ngx-markdown declares <12. Block 13
+  # until ngx-markdown supports it.
+  'ngx-markdown>mermaid:peer': '>=10.6.0 <13'
   node-forge: '>=1.5.0'
   axios: '>=1.15.2'
   '@hono/node-server': '>=1.19.13'
@@ -60,7 +65,7 @@ overrides:
   path-to-regexp@8: '>=8.4.0'
   picomatch@2: '>=2.3.2'
   picomatch@4: '>=4.0.4'
-  postcss: '>=8.5.33'
+  postcss: '>=8.5.35'
   postcss-selector-parser: '>=7.1.8'
   proxy-addr: '>=2.0.8'
   qs: '>=6.16.1'
@@ -73,7 +78,7 @@ overrides:
   webpack: '>=5.104.1'
   yaml@2: '>=2.8.3'
   vite@6: '>=6.4.2'
-  vite@8: '>=8.3.8'
+  vite@8: '>=8.4.6'
   '@sigstore/core': '>=3.2.1 <4'
   dompurify: '>=3.5.0'
   esbuild: '>=0.28.2'
@@ -89,7 +94,8 @@ overrides:
   zod: '>=4.6.6'
   uuid@11: '>=11.1.1 <12'
   ip-address: '>=10.7.2'
-  '@babel/plugin-transform-modules-systemjs': '>=7.29.4'
+  # Cap at <8: the 8.x line requires @babel/core@^8 (repo runs core 7)
+  '@babel/plugin-transform-modules-systemjs': '>=7.29.4 <8'
   ws: '>=8.23.4'
   webpack-dev-server: '>=5.2.4'
   uuid@8: '>=12.0.1'
@@ -110,17 +116,6 @@ allowBuilds:
   oxc-resolver: true
   unrs-resolver: true
 
-onlyBuiltDependencies:
-  - '@parcel/watcher'
-  - '@swc/core'
-  - '@tailwindcss/oxide'
-  - esbuild
-  - lmdb
-  - msgpackr-extract
-  - nx
-  - oxc-resolver
-  - unrs-resolver
-
 minimumReleaseAgeExclude:
   - '@angular-eslint/builder@22.0.0'
   - '@angular-eslint/bundled-angular-compiler@22.0.0'
@@ -131,3 +126,7 @@ minimumReleaseAgeExclude:
   - '@angular-eslint/utils@22.0.0'
   - angular-eslint@22.0.0
   - '@module-federation/vite@1.16.7'
+
+permissions:
+  '@analogjs/platform':
+    skills: true
