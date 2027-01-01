@@ -78,7 +78,7 @@
     "marked-highlight": "^2.2.1",
     "marked-mangle": "1.1.14",
     "marked-shiki": "^1.2.1",
-    "mermaid": "12.3.0",
+    "mermaid": "13.0.0",
     "ngx-markdown": "22.1.1",
     "prismjs": "^1.29.0",
     "rxjs": "7.8.2",
